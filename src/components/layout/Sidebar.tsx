@@ -1,9 +1,10 @@
-import { NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { LayoutDashboard, LogOut, Server, X } from 'lucide-react'
+import { NavLink, useLocation } from 'react-router-dom'
+import { LayoutDashboard, Server, X } from 'lucide-react'
 import { useEffect } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { navIconMap, roleAccent, roleAccentRing, roleActiveNav, SIDEBAR_WIDTH } from './navIcons'
 import { DeveloperCredit } from './DeveloperCredit'
+import { APP } from '../../config/app'
 
 interface SidebarProps {
   mobileOpen: boolean
@@ -11,8 +12,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
-  const { user, logout, roleConfig } = useAuth()
-  const navigate = useNavigate()
+  const { user, roleConfig } = useAuth()
   const location = useLocation()
 
   useEffect(() => {
@@ -33,11 +33,6 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const accent = roleAccent[roleConfig.color] || roleAccent.blue
   const accentRing = roleAccentRing[roleConfig.color] || roleAccentRing.blue
   const activeNav = roleActiveNav[roleConfig.color] || roleActiveNav.blue
-
-  const handleLogout = () => {
-    logout()
-    navigate('/')
-  }
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
@@ -65,7 +60,7 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
           pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]`}
         aria-label="Sidebar navigation"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(59,130,246,0.08),transparent_50%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.08),transparent_50%)] pointer-events-none" />
 
         <div className="relative flex items-center justify-between px-4 py-5 border-b border-white/5 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
@@ -73,7 +68,7 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
               <Server className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="font-extrabold text-sm tracking-tight truncate">DCMS</p>
+              <p className="font-extrabold text-sm tracking-tight truncate">{APP.shortName}</p>
               <p className="text-xs text-gray-400 truncate font-medium">{roleConfig.label}</p>
             </div>
           </div>
@@ -116,13 +111,6 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
               <p className="text-xs text-gray-400 truncate">{user.email}</p>
             </div>
           </div>
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-red-300 bg-red-500/10 ring-1 ring-red-500/20 hover:bg-red-500/15 hover:text-red-200 hover:ring-red-400/30 hover:-translate-y-0.5 transition-all"
-          >
-            <LogOut className="w-4 h-4 shrink-0" />
-            Sign Out
-          </button>
         </div>
       </aside>
     </>

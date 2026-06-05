@@ -21,7 +21,7 @@ export const ROLE_CONFIGS: Record<string, RoleConfig> = {
     id: 'data-center-manager',
     label: 'Data Center Manager',
     description: 'Monitor and manage data center operations',
-    color: 'blue',
+    color: 'teal',
     dashboardPath: '/data-center-manager/dashboard',
     features: [
       { id: 'monitor-operations', label: 'Operations', path: '/data-center-manager/monitor-operations', icon: 'Activity', description: 'Monitor overall operations' },

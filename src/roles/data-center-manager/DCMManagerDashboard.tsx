@@ -22,7 +22,7 @@ export default function DCMManagerDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        <SectionCard title="Server Status Overview" icon={<Server className="w-4 h-4 text-blue-600" />}>
+        <SectionCard title="Server Status Overview" icon={<Server className="w-4 h-4 text-primary-600" />}>
           <div className="px-4 py-2 divide-y divide-gray-50">
             {servers.map((s) => (
               <div key={s.id} className="flex items-center justify-between gap-2 py-3 px-2 -mx-2 rounded-xl hover:bg-gray-50/80 transition-colors min-w-0">

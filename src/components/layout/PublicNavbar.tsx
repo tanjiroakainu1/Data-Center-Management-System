@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Server, Menu, X, LogIn, UserPlus, Home } from 'lucide-react'
 import { BtnLink } from '../ui'
+import { APP } from '../../config/app'
 
 const navLinks = [
   { to: '/#how-it-works', label: 'How It Works' },
@@ -29,8 +30,8 @@ export function PublicNavbar() {
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white" />
             </div>
             <div className="min-w-0">
-              <p className="font-extrabold text-gray-900 tracking-tight text-sm sm:text-base truncate">DCMS</p>
-              <p className="text-[10px] sm:text-xs text-gray-500 font-medium truncate hidden sm:block">Data Center Management</p>
+              <p className="font-extrabold text-gray-900 tracking-tight text-sm sm:text-base truncate">{APP.shortName}</p>
+              <p className="text-[10px] sm:text-xs text-gray-500 font-medium truncate hidden sm:block">{APP.name}</p>
             </div>
           </Link>
 

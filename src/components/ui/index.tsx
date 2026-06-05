@@ -83,12 +83,12 @@ export function Toast({ message, type, onClose }: ToastProps) {
   const styles = {
     success: 'bg-white border-emerald-200/80 text-emerald-800 shadow-emerald-100/50',
     error: 'bg-white border-red-200/80 text-red-800 shadow-red-100/50',
-    info: 'bg-white border-blue-200/80 text-blue-800 shadow-blue-100/50',
+    info: 'bg-white border-emerald-200/80 text-emerald-800 shadow-emerald-100/50',
   }
   const iconStyles = {
     success: 'text-emerald-500 bg-emerald-50',
     error: 'text-red-500 bg-red-50',
-    info: 'text-blue-500 bg-blue-50',
+    info: 'text-emerald-500 bg-emerald-50',
   }
   const icons = { success: CheckCircle, error: AlertCircle, info: Info }
   const Icon = icons[type]
@@ -113,9 +113,9 @@ interface StatCardProps {
   color?: string
 }
 
-export function StatCard({ title, value, subtitle, icon, trend, color = 'blue' }: StatCardProps) {
+export function StatCard({ title, value, subtitle, icon, trend, color = 'emerald' }: StatCardProps) {
   const accentBar: Record<string, string> = {
-    blue: 'from-blue-500 to-cyan-400',
+    blue: 'from-emerald-500 to-teal-400',
     green: 'from-emerald-500 to-teal-400',
     emerald: 'from-emerald-500 to-teal-400',
     orange: 'from-orange-500 to-amber-400',
@@ -123,7 +123,7 @@ export function StatCard({ title, value, subtitle, icon, trend, color = 'blue' }
     purple: 'from-purple-500 to-violet-400',
   }
   const colorMap: Record<string, string> = {
-    blue: 'bg-gradient-to-br from-blue-50 to-blue-100/80 text-blue-600 ring-blue-200/60',
+    blue: 'bg-gradient-to-br from-emerald-50 to-emerald-100/80 text-emerald-600 ring-emerald-200/60',
     green: 'bg-gradient-to-br from-emerald-50 to-emerald-100/80 text-emerald-600 ring-emerald-200/60',
     emerald: 'bg-gradient-to-br from-emerald-50 to-emerald-100/80 text-emerald-600 ring-emerald-200/60',
     orange: 'bg-gradient-to-br from-orange-50 to-orange-100/80 text-orange-600 ring-orange-200/60',
@@ -133,7 +133,7 @@ export function StatCard({ title, value, subtitle, icon, trend, color = 'blue' }
 
   return (
     <div className="group relative bg-white/90 backdrop-blur-sm rounded-2xl border border-gray-100/80 p-4 sm:p-5 shadow-sm hover:shadow-lg hover:shadow-gray-200/50 hover:-translate-y-0.5 hover:border-gray-200 transition-all duration-300 overflow-hidden">
-      <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accentBar[color] || accentBar.blue} opacity-80 group-hover:opacity-100 transition-opacity`} />
+      <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accentBar[color] || accentBar.emerald} opacity-80 group-hover:opacity-100 transition-opacity`} />
       <div className="flex items-start justify-between gap-3 pt-1">
         <div className="min-w-0 flex-1">
           <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-gray-400">{title}</p>
@@ -145,7 +145,7 @@ export function StatCard({ title, value, subtitle, icon, trend, color = 'blue' }
             </p>
           )}
         </div>
-        <div className={`p-2.5 sm:p-3 rounded-2xl ring-1 shrink-0 shadow-sm ${colorMap[color] || colorMap.blue}`}>{icon}</div>
+        <div className={`p-2.5 sm:p-3 rounded-2xl ring-1 shrink-0 shadow-sm ${colorMap[color] || colorMap.emerald}`}>{icon}</div>
       </div>
     </div>
   )
@@ -228,7 +228,7 @@ export function DataTable<T extends object>({ columns, data, keyField, actions }
             </tr>
           ) : (
             data.map((item, idx) => (
-              <tr key={String(item[keyField])} className={`border-b border-gray-50 hover:bg-gradient-to-r hover:from-blue-50/40 hover:to-transparent transition-colors ${idx % 2 === 1 ? 'bg-gray-50/30' : ''} ${idx === data.length - 1 ? 'border-b-0' : ''}`}>
+              <tr key={String(item[keyField])} className={`border-b border-gray-50 hover:bg-gradient-to-r hover:from-emerald-50/40 hover:to-transparent transition-colors ${idx % 2 === 1 ? 'bg-gray-50/30' : ''} ${idx === data.length - 1 ? 'border-b-0' : ''}`}>
                 {columns.map((col) => (
                   <td key={col.key} className="px-3 sm:px-4 py-3.5 text-gray-700 text-xs sm:text-sm">
                     {col.render ? col.render(item) : String((item as Record<string, unknown>)[col.key] ?? '')}
@@ -249,7 +249,7 @@ export function TableActions({ onEdit, onDelete }: { onEdit: () => void; onDelet
     <div className="inline-flex gap-1 justify-end">
       <button
         onClick={onEdit}
-        className="inline-flex items-center gap-1 p-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-blue-600 hover:bg-blue-50 rounded-xl ring-1 ring-blue-100/50 hover:ring-blue-200 hover:-translate-y-0.5 transition-all shadow-sm hover:shadow"
+        className="inline-flex items-center gap-1 p-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-emerald-600 hover:bg-emerald-50 rounded-xl ring-1 ring-emerald-100/50 hover:ring-emerald-200 hover:-translate-y-0.5 transition-all shadow-sm hover:shadow"
         title="Edit"
         aria-label="Edit"
       >
@@ -277,7 +277,7 @@ export function StatusBadge({ status }: { status: string }) {
     offline: 'bg-red-50 text-red-700 ring-red-200/80',
     maintenance: 'bg-amber-50 text-amber-700 ring-amber-200/80',
     pending: 'bg-amber-50 text-amber-700 ring-amber-200/80',
-    'in-progress': 'bg-blue-50 text-blue-700 ring-blue-200/80',
+    'in-progress': 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
     completed: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
     approved: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
     open: 'bg-orange-50 text-orange-700 ring-orange-200/80',
@@ -289,7 +289,7 @@ export function StatusBadge({ status }: { status: string }) {
     low: 'bg-gray-50 text-gray-600 ring-gray-200/80',
     medium: 'bg-amber-50 text-amber-700 ring-amber-200/80',
     high: 'bg-orange-50 text-orange-700 ring-orange-200/80',
-    info: 'bg-blue-50 text-blue-700 ring-blue-200/80',
+    info: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
     submitted: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
     failed: 'bg-red-50 text-red-700 ring-red-200/80',
   }
@@ -298,7 +298,7 @@ export function StatusBadge({ status }: { status: string }) {
     healthy: 'bg-emerald-500', available: 'bg-emerald-500', submitted: 'bg-emerald-500',
     offline: 'bg-red-500', critical: 'bg-red-500', failed: 'bg-red-500', full: 'bg-red-500',
     maintenance: 'bg-amber-500', pending: 'bg-amber-500', warning: 'bg-amber-500', medium: 'bg-amber-500',
-    'in-progress': 'bg-blue-500', info: 'bg-blue-500',
+    'in-progress': 'bg-emerald-500', info: 'bg-emerald-500',
     open: 'bg-orange-500', high: 'bg-orange-500',
   }
   const dot = dotColors[status] || 'bg-gray-400'
@@ -333,7 +333,7 @@ const buttonVariants: Record<string, string> = {
   home:
     'bg-gradient-to-br from-gray-50 to-white text-gray-700 ring-1 ring-gray-200/90 hover:ring-gray-300 hover:shadow-md shadow-sm hover:-translate-y-0.5 active:scale-[0.98]',
   cta:
-    'relative overflow-hidden bg-gradient-to-r from-primary-600 via-violet-600 to-primary-700 text-white hover:from-primary-500 hover:via-violet-500 hover:to-primary-600 shadow-xl shadow-primary-500/30 hover:shadow-2xl hover:shadow-primary-500/40 ring-1 ring-white/20 hover:-translate-y-0.5 active:scale-[0.98] btn-shine',
+    'relative overflow-hidden bg-gradient-to-r from-primary-600 via-emerald-600 to-primary-700 text-white hover:from-primary-500 hover:via-emerald-500 hover:to-primary-600 shadow-xl shadow-primary-500/30 hover:shadow-2xl hover:shadow-emerald-500/30 ring-1 ring-white/20 hover:-translate-y-0.5 active:scale-[0.98] btn-shine',
   'cta-outline':
     'bg-white text-gray-800 ring-1 ring-gray-200/90 hover:ring-gray-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98]',
   'cta-ghost':
@@ -443,11 +443,11 @@ export function Textarea({ label, ...props }: { label?: string } & React.Textare
   )
 }
 
-export function ProgressBar({ value, max = 100, color = 'blue' }: { value: number; max?: number; color?: string }) {
+export function ProgressBar({ value, max = 100, color = 'emerald' }: { value: number; max?: number; color?: string }) {
   const pct = Math.min((value / max) * 100, 100)
   const barColor = pct > 85 ? 'from-red-500 to-red-400' : pct > 70 ? 'from-amber-500 to-amber-400' : {
-    blue: 'from-blue-500 to-cyan-400', green: 'from-emerald-500 to-teal-400', orange: 'from-orange-500 to-amber-400', red: 'from-red-500 to-rose-400', purple: 'from-purple-500 to-violet-400',
-  }[color] || 'from-blue-500 to-cyan-400'
+    blue: 'from-emerald-500 to-teal-400', green: 'from-emerald-500 to-teal-400', emerald: 'from-emerald-500 to-teal-400', orange: 'from-orange-500 to-amber-400', red: 'from-red-500 to-rose-400', purple: 'from-purple-500 to-violet-400',
+  }[color] || 'from-emerald-500 to-teal-400'
 
   return (
     <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden shadow-inner">

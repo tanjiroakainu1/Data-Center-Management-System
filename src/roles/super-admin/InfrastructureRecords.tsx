@@ -165,7 +165,7 @@ export default function InfrastructureRecords() {
       <div className="space-y-6">
         <SectionCard
           title="Servers"
-          icon={<Server className="w-4 h-4 text-blue-600" />}
+          icon={<Server className="w-4 h-4 text-primary-600" />}
           actions={<Button size="sm" onClick={() => openAdd('server')}><Plus className="w-3.5 h-3.5" /> Add Server</Button>}
         >
           <DataTable

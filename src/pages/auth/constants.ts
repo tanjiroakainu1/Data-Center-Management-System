@@ -13,14 +13,14 @@ export const quickAccessBase =
 
 export const roleButtonStyles: Record<UserRole, string> = {
   'super-admin': `${quickAccessBase} bg-gradient-to-br from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 border-purple-400/30 shadow-purple-900/40`,
-  'data-center-manager': `${quickAccessBase} bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 border-blue-400/30 shadow-blue-900/40`,
+  'data-center-manager': `${quickAccessBase} bg-gradient-to-br from-teal-600 to-teal-700 hover:from-teal-500 hover:to-teal-600 border-teal-400/30 shadow-teal-900/40`,
   'system-administrator': `${quickAccessBase} bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 border-emerald-400/30 shadow-emerald-900/40`,
   technician: `${quickAccessBase} bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 border-orange-400/30 shadow-orange-900/40`,
 }
 
 export const roleAccentClasses: Record<UserRole, { ring: string; badge: string; dot: string }> = {
   'super-admin': { ring: 'ring-purple-200', badge: 'bg-purple-50 text-purple-700', dot: 'bg-purple-500' },
-  'data-center-manager': { ring: 'ring-blue-200', badge: 'bg-blue-50 text-blue-700', dot: 'bg-blue-500' },
+  'data-center-manager': { ring: 'ring-teal-200', badge: 'bg-teal-50 text-teal-700', dot: 'bg-teal-500' },
   'system-administrator': { ring: 'ring-emerald-200', badge: 'bg-emerald-50 text-emerald-700', dot: 'bg-emerald-500' },
   technician: { ring: 'ring-orange-200', badge: 'bg-orange-50 text-orange-700', dot: 'bg-orange-500' },
 }

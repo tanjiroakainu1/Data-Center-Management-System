@@ -75,7 +75,7 @@ export default function TechnicianDashboard() {
             )}
           </div>
         </SectionCard>
-        <SectionCard title="Assigned Tasks" icon={<ClipboardList className="w-4 h-4 text-blue-600" />}>
+        <SectionCard title="Assigned Tasks" icon={<ClipboardList className="w-4 h-4 text-primary-600" />}>
           <div className="px-4 py-2">
             {myTasks.length === 0 ? (
               <p className="text-sm text-gray-400 py-6 text-center">No tasks assigned</p>

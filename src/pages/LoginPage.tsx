@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { Eye, EyeOff, LogIn, Home } from 'lucide-react'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { Eye, EyeOff, LogIn, Home, ShieldCheck } from 'lucide-react'
 import { useAuth, getRoleDashboardPath } from '../context/AuthContext'
 import { ROLE_CONFIGS } from '../config/roles'
 import { getQuickAccessUsers } from '../data/userStore'
 import { Button, BtnLink, Input } from '../components/ui'
 import { PublicAuthShell } from '../components/layout/PublicAuthShell'
+import { AuthCardBrand, AuthSwitchLink } from '../components/auth/AuthBrand'
 import { roleIcons, roleButtonStyles } from './auth/constants'
 import type { UserRole } from '../types'
 
@@ -54,12 +55,15 @@ export function LoginPage() {
 
   return (
     <PublicAuthShell
-      title="Welcome Back"
-      subtitle="Sign in to access your role dashboard"
+      pageTitle="Welcome Back"
+      pageSubtitle="Sign in to your Data Center Management System account"
       footer={
-        <div className="mt-6 bg-white/10 backdrop-blur-xl rounded-3xl p-4 sm:p-5 ring-1 ring-white/10 shadow-xl">
-          <p className="text-sm text-white text-center mb-1 font-bold tracking-tight">Quick Access — Demo Roles</p>
-          <p className="text-xs text-gray-400 text-center mb-4">One-click login to explore each workspace</p>
+        <div className="mt-6 bg-white/10 backdrop-blur-xl rounded-3xl p-4 sm:p-5 ring-1 ring-emerald-400/15 shadow-xl shadow-emerald-900/10">
+          <div className="flex items-center justify-center gap-2 mb-1">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <p className="text-sm text-white font-bold tracking-tight">Quick Access — Demo Roles</p>
+          </div>
+          <p className="text-xs text-gray-400 text-center mb-4">One-click login to explore each DCMS workspace</p>
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 sm:gap-3">
             {quickAccessUsers.map((u) => {
               const config = ROLE_CONFIGS[u.role]
@@ -85,6 +89,8 @@ export function LoginPage() {
         </div>
       }
     >
+      <AuthCardBrand />
+
       <div className="p-5 sm:p-8">
         {error && (
           <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200/80 rounded-xl text-sm text-red-700 font-medium flex items-center gap-2">
@@ -99,7 +105,7 @@ export function LoginPage() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
+            placeholder="you@company.com"
             required
           />
           <div className="relative">
@@ -115,6 +121,7 @@ export function LoginPage() {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-3 top-9 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -127,17 +134,12 @@ export function LoginPage() {
             </BtnLink>
             <Button type="submit" size="lg" className="w-full order-1 sm:order-2">
               <LogIn className="w-4 h-4" />
-              Sign In
+              Sign In to DCMS
             </Button>
           </div>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
-          Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-primary-600 hover:text-primary-700 underline-offset-2 hover:underline">
-            Create one here
-          </Link>
-        </p>
+        <AuthSwitchLink prompt="Don't have an account?" linkText="Register for DCMS" to="/register" />
       </div>
     </PublicAuthShell>
   )

@@ -12,6 +12,7 @@ import { DeveloperCredit } from '../components/layout/DeveloperCredit'
 import { SectionHeader } from '../components/landing/SectionHeader'
 import { HeroPreview } from '../components/landing/HeroPreview'
 import { ROLE_CONFIGS } from '../config/roles'
+import { APP } from '../config/app'
 import { roleIcons, roleAccentClasses } from './auth/constants'
 import type { UserRole } from '../types'
 
@@ -21,18 +22,18 @@ const flowSteps = [
     title: 'Create Your Account',
     description: 'Register with your name, email, and pick the role that matches your data center responsibilities.',
     icon: UserPlus,
-    gradient: 'from-blue-500 to-cyan-400',
-    glow: 'shadow-blue-500/25',
-    accent: 'linear-gradient(90deg, #3b82f6, #22d3ee)',
+    gradient: 'from-emerald-500 to-teal-400',
+    glow: 'shadow-emerald-500/25',
+    accent: 'linear-gradient(90deg, #10b981, #14b8a6)',
   },
   {
     step: '02',
     title: 'Sign In Securely',
     description: 'Authenticate with your credentials. Your session is saved and you land on your role-specific dashboard.',
     icon: Lock,
-    gradient: 'from-violet-500 to-purple-500',
-    glow: 'shadow-violet-500/25',
-    accent: 'linear-gradient(90deg, #8b5cf6, #a855f7)',
+    gradient: 'from-teal-500 to-emerald-500',
+    glow: 'shadow-teal-500/25',
+    accent: 'linear-gradient(90deg, #14b8a6, #059669)',
   },
   {
     step: '03',
@@ -62,15 +63,15 @@ const stats = [
 ]
 
 const highlights = [
-  { icon: BarChart3, label: 'Live Analytics', desc: 'Operational & field charts', gradient: 'from-blue-500 to-cyan-400' },
+  { icon: BarChart3, label: 'Live Analytics', desc: 'Operational & field charts', gradient: 'from-emerald-500 to-teal-400' },
   { icon: Zap, label: 'Power & Cooling', desc: 'Environmental monitoring', gradient: 'from-amber-500 to-orange-400' },
-  { icon: HardDrive, label: 'Infrastructure', desc: 'Servers, racks & storage', gradient: 'from-violet-500 to-purple-400' },
+  { icon: HardDrive, label: 'Infrastructure', desc: 'Servers, racks & storage', gradient: 'from-teal-500 to-emerald-400' },
   { icon: Users, label: 'Multi-Role', desc: '4 distinct access levels', gradient: 'from-emerald-500 to-teal-400' },
 ]
 
 const features = [
-  { icon: Smartphone, title: 'Responsive Design', desc: 'Sidebar + hamburger navigation that works flawlessly on every screen size.', color: 'text-blue-600 bg-blue-50 ring-blue-100' },
-  { icon: Database, title: 'Persistent Data', desc: 'All CRUD operations save to localStorage — your data survives refreshes.', color: 'text-violet-600 bg-violet-50 ring-violet-100' },
+  { icon: Smartphone, title: 'Responsive Design', desc: 'Sidebar + hamburger navigation that works flawlessly on every screen size.', color: 'text-emerald-600 bg-emerald-50 ring-emerald-100' },
+  { icon: Database, title: 'Persistent Data', desc: 'All CRUD operations save to localStorage — your data survives refreshes.', color: 'text-teal-600 bg-teal-50 ring-teal-100' },
   { icon: LineChart, title: 'Live Charts', desc: 'Area, bar, pie, radar, and composed charts on manager & technician dashboards.', color: 'text-emerald-600 bg-emerald-50 ring-emerald-100' },
   { icon: ClipboardCheck, title: 'Full CRUD', desc: 'Create, edit, and delete records across servers, maintenance, power, and more.', color: 'text-orange-600 bg-orange-50 ring-orange-100' },
   { icon: KeyRound, title: 'Role Security', desc: 'Protected routes ensure users only access their assigned role workspace.', color: 'text-red-600 bg-red-50 ring-red-100' },
@@ -79,7 +80,7 @@ const features = [
 
 const roleGradients: Record<UserRole, string> = {
   'super-admin': 'linear-gradient(90deg, #9333ea, #a855f7)',
-  'data-center-manager': 'linear-gradient(90deg, #2563eb, #06b6d4)',
+  'data-center-manager': 'linear-gradient(90deg, #059669, #14b8a6)',
   'system-administrator': 'linear-gradient(90deg, #059669, #14b8a6)',
   technician: 'linear-gradient(90deg, #ea580c, #fbbf24)',
 }
@@ -93,28 +94,27 @@ export function HomePage() {
 
       {/* ── Hero ── */}
       <section className="relative landing-hero-bg overflow-hidden">
-        <div className="absolute top-32 left-1/4 w-72 h-72 bg-primary-400/10 rounded-full blur-3xl animate-float pointer-events-none" />
-        <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-violet-400/10 rounded-full blur-3xl landing-float-delayed pointer-events-none" />
+        <div className="absolute top-32 left-1/4 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl animate-float pointer-events-none" />
+        <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-teal-400/10 rounded-full blur-3xl landing-float-delayed pointer-events-none" />
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-20 sm:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="text-center lg:text-left animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 ring-1 ring-primary-200/60 shadow-sm text-xs font-bold uppercase tracking-widest text-primary-600 mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                Enterprise Data Center Platform
+                Enterprise Data Center Platform · {APP.shortName}
               </div>
 
               <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold text-gray-900 tracking-tight leading-[1.08]">
                 Manage Your
-                <span className="block bg-gradient-to-r from-primary-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-primary-600 via-emerald-600 to-teal-500 bg-clip-text text-transparent">
                   Data Center
                 </span>
                 With Confidence
               </h1>
 
               <p className="mt-5 sm:mt-6 text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                DCMS is a role-based platform for monitoring infrastructure, scheduling maintenance,
-                tracking power & cooling, and coordinating field technicians — unified in one system.
+                {APP.shortName} — {APP.description}
               </p>
 
               <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3">
@@ -147,7 +147,7 @@ export function HomePage() {
           <div className="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 landing-stagger">
             {stats.map((s) => (
               <div key={s.label} className="landing-card px-4 sm:px-6 py-4 sm:py-5 text-center">
-                <p className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-primary-600 to-violet-600 bg-clip-text text-transparent">
+                <p className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-primary-600 to-emerald-600 bg-clip-text text-transparent">
                   {s.value}
                 </p>
                 <p className="text-xs sm:text-sm font-semibold text-gray-500 mt-0.5">{s.label}</p>
@@ -180,7 +180,7 @@ export function HomePage() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
           <SectionHeader
             eyebrow="System Flow"
-            title="How DCMS Works"
+            title={`How ${APP.shortName} Works`}
             description="From registration to daily operations — the complete journey through the platform."
           />
 
@@ -230,11 +230,11 @@ export function HomePage() {
                     key={node.label}
                     className={`relative rounded-2xl p-5 text-center transition-all duration-300 ${
                       node.active
-                        ? 'bg-gradient-to-br from-primary-50 to-violet-50 ring-2 ring-primary-200 shadow-md shadow-primary-500/10'
+                        ? 'bg-gradient-to-br from-primary-50 to-emerald-50 ring-2 ring-primary-200 shadow-md shadow-primary-500/10'
                         : 'bg-gray-50/80 ring-1 ring-gray-200/80 hover:ring-primary-200 hover:bg-white'
                     }`}
                   >
-                    <div className={`inline-flex p-2.5 rounded-xl mb-3 ${node.active ? 'bg-gradient-to-br from-primary-500 to-violet-600 shadow-lg' : 'bg-white ring-1 ring-gray-200'}`}>
+                    <div className={`inline-flex p-2.5 rounded-xl mb-3 ${node.active ? 'bg-gradient-to-br from-primary-500 to-emerald-600 shadow-lg' : 'bg-white ring-1 ring-gray-200'}`}>
                       <NodeIcon className={`w-5 h-5 ${node.active ? 'text-white' : 'text-gray-500'}`} />
                     </div>
                     <p className="font-bold text-gray-900">{node.label}</p>
@@ -334,12 +334,12 @@ export function HomePage() {
       </section>
 
       {/* ── Role icons strip ── */}
-      <section className="py-10 sm:py-14 bg-gradient-to-r from-slate-900 via-primary-900 to-violet-900 overflow-hidden">
+      <section className="py-10 sm:py-14 bg-gradient-to-r from-slate-900 via-primary-900 to-emerald-900 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
             {[
               { icon: Shield, label: 'Super Admin', color: 'from-purple-400 to-purple-600' },
-              { icon: Activity, label: 'DC Manager', color: 'from-blue-400 to-cyan-400' },
+              { icon: Activity, label: 'DC Manager', color: 'from-teal-400 to-emerald-400' },
               { icon: Settings, label: 'Sys Admin', color: 'from-emerald-400 to-teal-400' },
               { icon: Wrench, label: 'Technician', color: 'from-orange-400 to-amber-400' },
             ].map((r) => (
@@ -357,9 +357,9 @@ export function HomePage() {
       {/* ── CTA ── */}
       <section className="py-20 sm:py-28">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-primary-900 to-violet-900 p-8 sm:p-14 text-center shadow-2xl shadow-primary-900/20 ring-1 ring-white/10">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(59,130,246,0.3),transparent_55%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,rgba(139,92,246,0.25),transparent_55%)]" />
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-primary-900 to-emerald-900 p-8 sm:p-14 text-center shadow-2xl shadow-primary-900/20 ring-1 ring-white/10">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(16,185,129,0.3),transparent_55%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,rgba(20,184,166,0.25),transparent_55%)]" />
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-white/5 blur-3xl rounded-full" />
 
             <div className="relative">

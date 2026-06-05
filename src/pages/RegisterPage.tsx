@@ -1,12 +1,20 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, UserPlus, Home } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Eye, EyeOff, UserPlus, Home, CheckCircle2 } from 'lucide-react'
 import { useAuth, getRoleDashboardPath } from '../context/AuthContext'
 import { ROLE_CONFIGS } from '../config/roles'
+import { APP } from '../config/app'
 import { Button, BtnLink, Input, Select } from '../components/ui'
 import { PublicAuthShell } from '../components/layout/PublicAuthShell'
+import { AuthCardBrand, AuthSwitchLink } from '../components/auth/AuthBrand'
 import { roleIcons, roleAccentClasses } from './auth/constants'
 import type { UserRole } from '../types'
+
+const signupPerks = [
+  'Instant access to your role dashboard',
+  'Full CRUD on servers, maintenance & more',
+  'Live charts and operational analytics',
+]
 
 export function RegisterPage() {
   const [email, setEmail] = useState('')
@@ -37,7 +45,7 @@ export function RegisterPage() {
 
     const result = register({ name, email, password, role })
     if (result.success && result.user) {
-      setSuccess('Account created successfully! Redirecting to your dashboard…')
+      setSuccess('Welcome to DCMS! Redirecting to your dashboard…')
       setTimeout(() => navigate(getRoleDashboardPath(result.user!.role), { replace: true }), 800)
     } else {
       setError(result.error || 'Registration failed')
@@ -49,10 +57,21 @@ export function RegisterPage() {
 
   return (
     <PublicAuthShell
-      title="Create Account"
-      subtitle="Register and choose your data center role"
+      pageTitle="Create Your Account"
+      pageSubtitle={`Join ${APP.shortName} — ${APP.name}`}
     >
+      <AuthCardBrand />
+
       <div className="p-5 sm:p-8">
+        <ul className="mb-5 space-y-2">
+          {signupPerks.map((perk) => (
+            <li key={perk} className="flex items-center gap-2 text-xs sm:text-sm text-gray-600">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>{perk}</span>
+            </li>
+          ))}
+        </ul>
+
         {error && (
           <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200/80 rounded-xl text-sm text-red-700 font-medium flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
@@ -90,7 +109,7 @@ export function RegisterPage() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
+            placeholder="you@company.com"
             required
           />
           <Select
@@ -113,6 +132,7 @@ export function RegisterPage() {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-3 top-9 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -134,17 +154,12 @@ export function RegisterPage() {
             </BtnLink>
             <Button type="submit" size="lg" className="w-full order-1 sm:order-2">
               <UserPlus className="w-4 h-4" />
-              Create Account
+              Join {APP.shortName}
             </Button>
           </div>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
-          Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-primary-600 hover:text-primary-700 underline-offset-2 hover:underline">
-            Sign in here
-          </Link>
-        </p>
+        <AuthSwitchLink prompt="Already have an account?" linkText="Sign in to DCMS" to="/login" />
       </div>
     </PublicAuthShell>
   )

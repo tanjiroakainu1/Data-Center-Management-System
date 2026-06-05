@@ -22,20 +22,22 @@ export default function ManageRoles() {
         {roles.map((role) => {
           const colorMap: Record<string, { bg: string; text: string }> = {
             purple: { bg: 'bg-purple-50', text: 'text-purple-600' },
-            blue: { bg: 'bg-blue-50', text: 'text-blue-600' },
+            blue: { bg: 'bg-teal-50', text: 'text-teal-600' },
+            teal: { bg: 'bg-teal-50', text: 'text-teal-600' },
             emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600' },
             orange: { bg: 'bg-orange-50', text: 'text-orange-600' },
           }
           const accentGrad: Record<string, string> = {
             purple: 'linear-gradient(to right, #a855f7, #8b5cf6)',
-            blue: 'linear-gradient(to right, #3b82f6, #06b6d4)',
+            blue: 'linear-gradient(to right, #0d9488, #14b8a6)',
+            teal: 'linear-gradient(to right, #0d9488, #14b8a6)',
             emerald: 'linear-gradient(to right, #10b981, #14b8a6)',
             orange: 'linear-gradient(to right, #f97316, #fbbf24)',
           }
-          const colors = colorMap[role.color] || colorMap.blue
+          const colors = colorMap[role.color] || colorMap.emerald
           return (
           <div key={role.id} className="panel-card p-5 sm:p-6 relative overflow-hidden group">
-            <div className="absolute top-0 inset-x-0 h-1 opacity-70 group-hover:opacity-100 transition-opacity" style={{ background: accentGrad[role.color] || accentGrad.blue }} />
+            <div className="absolute top-0 inset-x-0 h-1 opacity-70 group-hover:opacity-100 transition-opacity" style={{ background: accentGrad[role.color] || accentGrad.emerald }} />
             <div className="flex items-center gap-3 mb-4 pt-1">
               <div className={`p-2.5 rounded-2xl ${colors.bg} ring-1 ring-black/5 shadow-sm`}>
                 <Shield className={`w-5 h-5 ${colors.text}`} />

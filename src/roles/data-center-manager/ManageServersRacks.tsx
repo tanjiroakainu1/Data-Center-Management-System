@@ -176,7 +176,7 @@ export default function ManageServersRacks() {
       </div>
 
       {tab === 'servers' ? (
-        <SectionCard title={`Servers (${servers.length})`} icon={<Server className="w-4 h-4 text-blue-600" />}>
+        <SectionCard title={`Servers (${servers.length})`} icon={<Server className="w-4 h-4 text-primary-600" />}>
           <DataTable
             data={servers}
             keyField="id"

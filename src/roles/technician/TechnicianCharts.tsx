@@ -13,11 +13,11 @@ import {
 
 const GRADIENTS = {
   orders: { id: 'gradTechOrders', from: '#f97316', to: '#fb923c' },
-  tasks: { id: 'gradTechTasks', from: '#2563eb', to: '#06b6d4' },
+  tasks: { id: 'gradTechTasks', from: '#059669', to: '#14b8a6' },
   completed: { id: 'gradTechDone', from: '#10b981', to: '#14b8a6' },
 }
 
-const PIE_COLORS = ['#f97316', '#3b82f6', '#10b981', '#94a3b8']
+const PIE_COLORS = ['#f97316', '#10b981', '#059669', '#94a3b8']
 const PRIORITY_COLORS = ['#ef4444', '#f97316', '#f59e0b', '#94a3b8']
 
 function ChartCard({
@@ -152,9 +152,9 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-6">
         {[
           { label: 'Open Orders', value: chartData.stats.openOrders, color: 'from-orange-500 to-amber-400' },
-          { label: 'Active Tasks', value: chartData.stats.pendingTasks, color: 'from-blue-500 to-cyan-400' },
+          { label: 'Active Tasks', value: chartData.stats.pendingTasks, color: 'from-emerald-500 to-teal-400' },
           { label: 'Completion', value: `${chartData.stats.completionRate}%`, color: 'from-emerald-500 to-teal-400' },
-          { label: 'DC Temp', value: `${chartData.stats.temp}°C`, color: 'from-violet-500 to-purple-400' },
+          { label: 'DC Temp', value: `${chartData.stats.temp}°C`, color: 'from-teal-500 to-emerald-400' },
         ].map((kpi) => (
           <div key={kpi.label} className="panel-card px-3 py-3 sm:px-4 sm:py-3.5 text-center">
             <p className={`text-lg sm:text-xl font-extrabold bg-gradient-to-r ${kpi.color} bg-clip-text text-transparent`}>{kpi.value}</p>
@@ -189,7 +189,7 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
               <Tooltip {...tooltipStyle} />
               <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
               <Area type="monotone" dataKey="orders" name="Open Orders" stroke="#f97316" strokeWidth={2.5} fill={`url(#${GRADIENTS.orders.id})`} />
-              <Area type="monotone" dataKey="tasks" name="Active Tasks" stroke="#2563eb" strokeWidth={2.5} fill={`url(#${GRADIENTS.tasks.id})`} />
+              <Area type="monotone" dataKey="tasks" name="Active Tasks" stroke="#059669" strokeWidth={2.5} fill={`url(#${GRADIENTS.tasks.id})`} />
               <Line type="monotone" dataKey="completed" name="Completed" stroke="#10b981" strokeWidth={2} dot={{ r: 4, fill: '#10b981' }} />
             </AreaChart>
           </ResponsiveContainer>
@@ -225,7 +225,7 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
         <ChartCard
           title="Task Priority Queue"
           subtitle="Assigned maintenance by priority"
-          icon={<ClipboardList className="w-4 h-4 text-blue-600" />}
+          icon={<ClipboardList className="w-4 h-4 text-primary-600" />}
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData.taskPriority} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
@@ -254,7 +254,7 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
               <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
               <Tooltip {...tooltipStyle} />
               <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-              <Bar dataKey="cpu" name="CPU %" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={12} />
+              <Bar dataKey="cpu" name="CPU %" fill="#10b981" radius={[4, 4, 0, 0]} barSize={12} />
               <Bar dataKey="memory" name="Memory %" fill="#10b981" radius={[4, 4, 0, 0]} barSize={12} />
               <Bar dataKey="storage" name="Storage %" fill="#f97316" radius={[4, 4, 0, 0]} barSize={12} />
             </BarChart>
@@ -280,7 +280,7 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
         <ChartCard
           title="Maintenance Activity"
           subtitle="Replacements & records this week"
-          icon={<Wrench className="w-4 h-4 text-violet-600" />}
+          icon={<Wrench className="w-4 h-4 text-teal-600" />}
           className="lg:col-span-2"
         >
           <ResponsiveContainer width="100%" height="100%">
@@ -299,7 +299,7 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
         <ChartCard
           title="Task Status Mix"
           subtitle="All assigned task states"
-          icon={<ClipboardList className="w-4 h-4 text-blue-600" />}
+          icon={<ClipboardList className="w-4 h-4 text-primary-600" />}
         >
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -315,7 +315,7 @@ export function TechnicianCharts({ technicianName }: TechnicianChartsProps) {
                 strokeWidth={2}
               >
                 {(chartData.taskStatus.length ? chartData.taskStatus : [{ name: 'None', value: 1 }]).map((_, i) => (
-                  <Cell key={i} fill={['#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#e2e8f0'][i]} />
+                  <Cell key={i} fill={['#f59e0b', '#10b981', '#059669', '#14b8a6', '#e2e8f0'][i]} />
                 ))}
               </Pie>
               <Tooltip {...tooltipStyle} />

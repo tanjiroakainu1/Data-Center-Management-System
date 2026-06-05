@@ -40,7 +40,7 @@ export default function BackupRestore() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <div className="panel-card p-5 sm:p-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 ring-1 ring-blue-200/50 flex items-center justify-center mx-auto mb-3">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 ring-1 ring-emerald-200/50 flex items-center justify-center mx-auto mb-3">
             <Database className="w-7 h-7 text-primary-600" />
           </div>
           <p className="text-2xl font-extrabold text-gray-900 tracking-tight">{latestBackup?.size || '—'}</p>
@@ -54,8 +54,8 @@ export default function BackupRestore() {
           <p className="text-sm text-gray-500 font-medium mt-1">Backup Schedule</p>
         </div>
         <div className="panel-card p-5 sm:p-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-100 ring-1 ring-blue-200/50 flex items-center justify-center mx-auto mb-3">
-            <Download className="w-7 h-7 text-blue-600" />
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 ring-1 ring-emerald-200/50 flex items-center justify-center mx-auto mb-3">
+            <Download className="w-7 h-7 text-primary-600" />
           </div>
           <p className="text-2xl font-extrabold text-gray-900 tracking-tight">{backups.length}</p>
           <p className="text-sm text-gray-500 font-medium mt-1">Total Backups</p>

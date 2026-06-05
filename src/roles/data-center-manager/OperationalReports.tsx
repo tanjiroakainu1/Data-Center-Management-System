@@ -101,7 +101,7 @@ export default function OperationalReports() {
           {reports.map((report) => (
             <div key={report.id} className="panel-card p-4 flex items-center justify-between gap-3 min-w-0 hover:scale-[1.01] transition-transform">
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 ring-1 ring-blue-200/50 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100 ring-1 ring-emerald-200/50 flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5 text-primary-600" />
                 </div>
                 <div className="min-w-0">

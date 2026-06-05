@@ -11,7 +11,7 @@ import {
 } from '../../data/dataStore'
 
 const GRADIENTS = {
-  power: { id: 'gradPower', from: '#2563eb', to: '#06b6d4' },
+  power: { id: 'gradPower', from: '#059669', to: '#14b8a6' },
   cooling: { id: 'gradCooling', from: '#10b981', to: '#14b8a6' },
   incidents: { id: 'gradIncidents', from: '#f97316', to: '#ef4444' },
   rack: { id: 'gradRack', from: '#8b5cf6', to: '#a855f7' },
@@ -106,7 +106,7 @@ export function OperationalCharts() {
     }))
 
     const resourceMix = [
-      { label: 'Power kW', value: power.totalConsumption, fill: '#2563eb' },
+      { label: 'Power kW', value: power.totalConsumption, fill: '#059669' },
       { label: 'Cooling kW', value: power.coolingLoad, fill: '#10b981' },
       { label: 'UPS Headroom', value: Math.max(0, power.upsCapacity - power.totalConsumption), fill: '#8b5cf6' },
     ]
@@ -142,7 +142,7 @@ export function OperationalCharts() {
         {[
           { label: 'Fleet Online', value: `${chartData.stats.onlinePct}%`, color: 'from-emerald-500 to-teal-400' },
           { label: 'Rack Fill', value: `${chartData.stats.rackPct}%`, color: 'from-violet-500 to-purple-400' },
-          { label: 'PUE Rating', value: chartData.stats.pue, color: 'from-blue-500 to-cyan-400' },
+          { label: 'PUE Rating', value: chartData.stats.pue, color: 'from-emerald-500 to-teal-400' },
           { label: 'Avg Temp', value: `${chartData.stats.temp}°C`, color: 'from-orange-500 to-amber-400' },
         ].map((kpi) => (
           <div key={kpi.label} className="panel-card px-3 py-3 sm:px-4 sm:py-3.5 text-center">
@@ -168,7 +168,7 @@ export function OperationalCharts() {
         <ChartCard
           title="7-Day Operations Pulse"
           subtitle="Power, cooling & incident trend"
-          icon={<Activity className="w-4 h-4 text-blue-600" />}
+          icon={<Activity className="w-4 h-4 text-primary-600" />}
           className="lg:col-span-2"
         >
           <ResponsiveContainer width="100%" height="100%">
@@ -178,7 +178,7 @@ export function OperationalCharts() {
               <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
               <Tooltip {...tooltipStyle} />
               <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-              <Area type="monotone" dataKey="power" name="Power (kW)" stroke="#2563eb" strokeWidth={2.5} fill={`url(#${GRADIENTS.power.id})`} />
+              <Area type="monotone" dataKey="power" name="Power (kW)" stroke="#059669" strokeWidth={2.5} fill={`url(#${GRADIENTS.power.id})`} />
               <Area type="monotone" dataKey="cooling" name="Cooling (kW)" stroke="#10b981" strokeWidth={2.5} fill={`url(#${GRADIENTS.cooling.id})`} />
               <Line type="monotone" dataKey="incidents" name="Incidents" stroke="#ef4444" strokeWidth={2} dot={{ r: 4, fill: '#ef4444' }} />
             </AreaChart>
@@ -313,7 +313,7 @@ export function OperationalCharts() {
                 strokeWidth={2}
               >
                 {(chartData.alertSeverity.length ? chartData.alertSeverity : [{ name: 'None', value: 1 }]).map((_, i) => (
-                  <Cell key={i} fill={['#ef4444', '#f59e0b', '#3b82f6', '#e2e8f0'][i]} />
+                  <Cell key={i} fill={['#ef4444', '#f59e0b', '#10b981', '#e2e8f0'][i]} />
                 ))}
               </Pie>
               <Tooltip {...tooltipStyle} />
@@ -325,7 +325,7 @@ export function OperationalCharts() {
         <ChartCard
           title="Power Resource Mix"
           subtitle="Consumption vs cooling vs UPS headroom"
-          icon={<Zap className="w-4 h-4 text-blue-600" />}
+          icon={<Zap className="w-4 h-4 text-primary-600" />}
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData.resourceMix} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>

@@ -1,0 +1,68 @@
+import type { RoleConfig } from '../types'
+
+export const ROLE_CONFIGS: Record<string, RoleConfig> = {
+  'super-admin': {
+    id: 'super-admin',
+    label: 'Super Admin',
+    description: 'Full system access and administration',
+    color: 'purple',
+    dashboardPath: '/super-admin/dashboard',
+    features: [
+      { id: 'manage-users', label: 'Manage Users', path: '/super-admin/manage-users', icon: 'Users', description: 'Manage all users and accounts' },
+      { id: 'manage-roles', label: 'Manage Roles', path: '/super-admin/manage-roles', icon: 'Shield', description: 'Configure user roles' },
+      { id: 'dc-settings', label: 'DC Settings', path: '/super-admin/dc-settings', icon: 'Settings', description: 'Configure data center settings' },
+      { id: 'permissions', label: 'Permissions', path: '/super-admin/permissions', icon: 'Key', description: 'Manage system permissions' },
+      { id: 'infrastructure', label: 'Infrastructure', path: '/super-admin/infrastructure', icon: 'Server', description: 'View all infrastructure records' },
+      { id: 'system-reports', label: 'System Reports', path: '/super-admin/system-reports', icon: 'BarChart3', description: 'Generate system-wide reports' },
+      { id: 'backup-restore', label: 'Backup & Restore', path: '/super-admin/backup-restore', icon: 'Database', description: 'Backup and restore data' },
+    ],
+  },
+  'data-center-manager': {
+    id: 'data-center-manager',
+    label: 'Data Center Manager',
+    description: 'Monitor and manage data center operations',
+    color: 'blue',
+    dashboardPath: '/data-center-manager/dashboard',
+    features: [
+      { id: 'monitor-operations', label: 'Operations', path: '/data-center-manager/monitor-operations', icon: 'Activity', description: 'Monitor overall operations' },
+      { id: 'servers-racks', label: 'Servers & Racks', path: '/data-center-manager/servers-racks', icon: 'Server', description: 'Manage servers and racks' },
+      { id: 'resource-allocation', label: 'Resources', path: '/data-center-manager/resource-allocation', icon: 'Layers', description: 'Manage resource allocation' },
+      { id: 'power-cooling', label: 'Power & Cooling', path: '/data-center-manager/power-cooling', icon: 'Zap', description: 'Monitor power and cooling' },
+      { id: 'approve-maintenance', label: 'Maintenance', path: '/data-center-manager/approve-maintenance', icon: 'CheckCircle', description: 'Approve maintenance activities' },
+      { id: 'performance-reports', label: 'Performance', path: '/data-center-manager/performance-reports', icon: 'TrendingUp', description: 'Review performance reports' },
+      { id: 'operational-reports', label: 'Reports', path: '/data-center-manager/operational-reports', icon: 'FileText', description: 'Generate operational reports' },
+    ],
+  },
+  'system-administrator': {
+    id: 'system-administrator',
+    label: 'System Administrator',
+    description: 'Manage server and network infrastructure',
+    color: 'emerald',
+    dashboardPath: '/system-administrator/dashboard',
+    features: [
+      { id: 'server-config', label: 'Server Config', path: '/system-administrator/server-config', icon: 'Settings', description: 'Manage server configurations' },
+      { id: 'server-health', label: 'Server Health', path: '/system-administrator/server-health', icon: 'HeartPulse', description: 'Monitor server health' },
+      { id: 'storage', label: 'Storage', path: '/system-administrator/storage', icon: 'HardDrive', description: 'Manage storage resources' },
+      { id: 'network-devices', label: 'Network', path: '/system-administrator/network-devices', icon: 'Network', description: 'Manage network devices' },
+      { id: 'schedule-maintenance', label: 'Schedule', path: '/system-administrator/schedule-maintenance', icon: 'Calendar', description: 'Schedule system maintenance' },
+      { id: 'system-uptime', label: 'Uptime', path: '/system-administrator/system-uptime', icon: 'Clock', description: 'Monitor system uptime' },
+      { id: 'backup-recovery', label: 'Backup', path: '/system-administrator/backup-recovery', icon: 'Database', description: 'Handle backup and recovery' },
+    ],
+  },
+  technician: {
+    id: 'technician',
+    label: 'Technician',
+    description: 'Perform hardware maintenance and inspections',
+    color: 'orange',
+    dashboardPath: '/technician/dashboard',
+    features: [
+      { id: 'hardware-maintenance', label: 'Maintenance', path: '/technician/hardware-maintenance', icon: 'Wrench', description: 'Perform hardware maintenance' },
+      { id: 'inspect-equipment', label: 'Inspect', path: '/technician/inspect-equipment', icon: 'Search', description: 'Inspect servers and equipment' },
+      { id: 'replace-components', label: 'Replace', path: '/technician/replace-components', icon: 'RefreshCw', description: 'Replace faulty components' },
+      { id: 'record-maintenance', label: 'Record', path: '/technician/record-maintenance', icon: 'ClipboardList', description: 'Record maintenance activities' },
+      { id: 'environmental', label: 'Environment', path: '/technician/environmental', icon: 'Thermometer', description: 'Monitor environmental conditions' },
+      { id: 'equipment-status', label: 'Equipment', path: '/technician/equipment-status', icon: 'Cpu', description: 'Update equipment status' },
+      { id: 'submit-reports', label: 'Reports', path: '/technician/submit-reports', icon: 'Send', description: 'Submit maintenance reports' },
+    ],
+  },
+}
